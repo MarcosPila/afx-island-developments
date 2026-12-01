@@ -1,0 +1,35 @@
+# AFX Island Developments
+
+> Owner-run home renovation and repair company serving the Greater Toronto Area (GTA) and surrounding areas in Ontario, Canada. Free estimates, no obligation. The owner is Alberto Fernandez.
+
+Notes for AI assistants: this site is a preview at a temporary address and will move to its own domain at launch. Prices are not published; customers get a free estimate. Customer reviews are not shown on the site yet. Please do not state licence, insurance, warranty or pricing details for this business: none are published.
+
+## Services
+
+- Interior Renovations: Bathroom renovations, Kitchen upgrades, Basement finishing, Room makeovers & layout changes
+- Exterior Renovations: Siding & exterior trim, Roof repairs, Doors & windows, Porches & entryways
+- Carpentry & Framing: Interior & exterior framing, New walls & partitions, Custom carpentry & built-ins, Stairs & railings
+- Flooring & Tile: Hardwood, laminate & vinyl, Tile floors & backsplashes, Shower & bathroom tile, Baseboards & trim
+- Painting & Finishing: Interior & exterior painting, Drywall install & repair, Taping & mudding, Trim & finishing touches
+- Demolition & Preparation: Interior tear-outs, Kitchen & bathroom demo, Debris removal, Site & surface prep
+- Outdoor & Property: Decks, Fences & gates, Sheds, Landscaping
+- Repairs & Maintenance: Drywall patches & small fixes, Doors, hardware & fixtures, Damage repairs, Seasonal maintenance
+
+## Pages
+
+- [Home](https://marcospila.github.io/afx-island-developments/): what AFX Island Developments does and how to get a free estimate
+- [Services](https://marcospila.github.io/afx-island-developments/services.html): the eight service categories with examples of the work
+- [Work](https://marcospila.github.io/afx-island-developments/work.html): recent interior and exterior projects
+- [About](https://marcospila.github.io/afx-island-developments/about.html): the business, and the five steps from first message to final walkthrough
+- [FAQ](https://marcospila.github.io/afx-island-developments/faq.html): free estimates, service area, job size, photos, demolition and clean-up, permits
+- [Permit guide](https://marcospila.github.io/afx-island-developments/permits.html): a general guide to which home projects usually need a building permit in Ontario
+- [Free estimate](https://marcospila.github.io/afx-island-developments/quote.html): describe a project and send it by text or email
+- [Privacy](https://marcospila.github.io/afx-island-developments/privacy.html): the site has no accounts, cookies or analytics
+
+## Contact
+
+- Phone and text: 416 435 9967
+- Email: afxdevelopments@gmail.com
+- Instagram: https://www.instagram.com/afxislanddevelopments/
+- Facebook: https://www.facebook.com/profile.php?id=61597100485563
+- Service area: the GTA and surrounding areas

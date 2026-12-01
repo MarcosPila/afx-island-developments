@@ -17,6 +17,8 @@
     if (val('area')) L.push('Location: ' + val('area'));
     if (picked.length) L.push('Project: ' + picked.join(', '));
     if (val('when')) L.push('Timing: ' + val('when'));
+    if (val('budget')) L.push('Budget: ' + val('budget'));
+    if (val('heard')) L.push('Heard about us: ' + val('heard'));
     L.push('', 'Details:', val('desc'), '', 'I can send photos if that helps.');
     return {
       text: L.join('\n'),
