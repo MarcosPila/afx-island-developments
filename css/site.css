@@ -6,6 +6,7 @@
   --forest: #1c3019; --olive: #5b623d; --copper: #d9a62e; --copper-dark: #bf8f1f; --copper-light: #e8bd57; --on-accent: #1c3019;   /* 'copper' is the accent token name: amber gold */
   --cream: #f4f0e6;            /* the light colour used on the dark bands (header, hero, footer) */
   --on-dark: #d5d6c6;
+  --accent-text-fixed: #6e5208;
   /* theme tokens (light) */
   --paper: #f4f0e6;
   --card: color-mix(in srgb, var(--paper), #000 4%);        /* panels */
@@ -61,12 +62,14 @@ p { margin: 0 0 14px; }
 .preview-bar b { font-weight: 800; text-transform: uppercase; letter-spacing: .14em; margin-right: 8px; color: var(--accent-text); }
 
 /* buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border: 0; border-radius: 999px; background: var(--copper); color: var(--on-accent); font: 700 14px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s, transform .18s ease, box-shadow .18s ease; }
-.btn:hover { background: var(--copper-dark); color: var(--on-accent); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border: 0; border-radius: 999px; background: var(--sel-bg); color: var(--sel-fg); font: 700 14px/1 var(--display); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s, transform .18s ease, box-shadow .18s ease; }
+.btn:hover { background: color-mix(in srgb, var(--sel-bg), var(--sel-fg) 16%); color: var(--sel-fg); }
 .btn.ghost { background: color-mix(in srgb, var(--ink), transparent 91%); color: var(--ink); }
 .btn.ghost:hover { background: color-mix(in srgb, var(--ink), transparent 85%); color: var(--ink); }
 .dark .btn.ghost { background: rgb(244 240 230 / .14); color: var(--cream); }
 .dark .btn.ghost:hover { background: rgb(244 240 230 / .24); color: var(--cream); }
+.dark .btn { background: var(--cream); color: var(--forest); }
+.dark .btn:hover { background: #fff; color: var(--forest); }
 
 /* header: dark in both themes, so text on it is always the light colour */
 .site-header { background: var(--forest); color: var(--cream); }
@@ -98,15 +101,15 @@ p { margin: 0 0 14px; }
 
 /* hero */
 /* the dark bands fade smoothly into the page: no edges, no rules */
-.hero, .page-head { --fade: 190px; background: linear-gradient(to bottom,
-  var(--forest) 0,
-  var(--forest) calc(100% - var(--fade)),
-  color-mix(in srgb, var(--forest) 94%, var(--paper)) calc(100% - var(--fade) * 0.85),
-  color-mix(in srgb, var(--forest) 78%, var(--paper)) calc(100% - var(--fade) * 0.7),
-  color-mix(in srgb, var(--forest) 57%, var(--paper)) calc(100% - var(--fade) * 0.55),
-  color-mix(in srgb, var(--forest) 35%, var(--paper)) calc(100% - var(--fade) * 0.4),
-  color-mix(in srgb, var(--forest) 16%, var(--paper)) calc(100% - var(--fade) * 0.25),
-  color-mix(in srgb, var(--forest) 3%, var(--paper)) calc(100% - var(--fade) * 0.1),
+.hero, .page-head { --fade: 190px; --band: var(--forest); background: linear-gradient(to bottom,
+  var(--band) 0,
+  var(--band) calc(100% - var(--fade)),
+  color-mix(in srgb, var(--band) 94%, var(--paper)) calc(100% - var(--fade) * 0.85),
+  color-mix(in srgb, var(--band) 78%, var(--paper)) calc(100% - var(--fade) * 0.7),
+  color-mix(in srgb, var(--band) 57%, var(--paper)) calc(100% - var(--fade) * 0.55),
+  color-mix(in srgb, var(--band) 35%, var(--paper)) calc(100% - var(--fade) * 0.4),
+  color-mix(in srgb, var(--band) 16%, var(--paper)) calc(100% - var(--fade) * 0.25),
+  color-mix(in srgb, var(--band) 3%, var(--paper)) calc(100% - var(--fade) * 0.1),
   var(--paper) 100%); color: var(--cream); }
 .hero { padding: clamp(28px, 4.5vw, 56px) 0 calc(var(--fade) + 6px); margin-bottom: -80px; }  /* the next section slides up into the fade */
 .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: center; }
@@ -116,13 +119,32 @@ p { margin: 0 0 14px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .hero-logo { width: 100%; max-width: 380px; justify-self: end; }
 
-/* logo reveal: the animated logo plays once in the Home hero (see js/site.js).
-   A still of the finished logo is the fallback (reduced motion, data saver, slow or blocked video). */
-.hero-reveal { position: relative; width: 100%; max-width: 440px; justify-self: end; aspect-ratio: 5 / 3; border-radius: var(--r-card); overflow: hidden; background: #ede3cd; }
-.hero-reveal img, .hero-reveal video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.hero-reveal video { opacity: 0; }
-.hero-reveal.is-animating video { opacity: 1; }
-.hero-reveal.is-animating .reveal-still { opacity: 0; }
+/* Home hero: the logo animation plays once behind the headline block, which sits below it (see js/site.js).
+   The hero is the logo's beige so the video blends in; a still of the finished logo is the fallback
+   (reduced motion, data saver, slow or blocked video). */
+.hero.light { --band: #ede2cd; --logo-w: clamp(290px, 42vw, 500px); --sw: calc(var(--logo-w) / .77); --sh: calc(var(--sw) * .5625); --lh: calc(var(--sh) * .75); --zone: calc(var(--lh) + 40px);
+  position: relative; overflow: hidden; color: var(--forest); padding-top: var(--zone); }
+.hero.light + .section { position: relative; z-index: 1; }
+.hero-stage { position: absolute; left: 50%; top: calc(var(--zone) / 2 - var(--sh) / 2); width: var(--sw); height: var(--sh); transform: translateX(-50%); pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent); mask-composite: intersect; }
+.hero-stage img, .hero-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-stage video { opacity: 0; }
+.hero-stage.is-animating video { opacity: 1; }
+.hero-stage.is-animating .reveal-still { opacity: 0; }
+.hero-copy { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hero-copy h1 { max-width: none; text-wrap: balance; }
+.hero-copy .lede { max-width: 58ch; }
+.hero-copy .actions, .hero-copy .facts { justify-content: center; }
+.hero.light .eyebrow { color: var(--accent-text-fixed); }
+.hero.light .lede { color: #3b4937; }
+.hero.light .facts { color: #3b4937; }
+.hero.light .facts b { color: var(--forest); }
+.hero.light :focus-visible { outline-color: var(--forest); }
+.hero.light .btn { background: var(--forest); color: var(--cream); }
+.hero.light .btn:hover { background: #2c4a27; color: var(--cream); }
+.hero.light .btn.ghost { background: rgb(28 48 25 / .09); color: var(--forest); }
+.hero.light .btn.ghost:hover { background: rgb(28 48 25 / .17); color: var(--forest); }
 .facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 30px 0 0; padding: 0; color: var(--on-dark); font-size: 15px; }
 .facts b { font: 800 17px var(--display); color: var(--cream); margin-right: 4px; }
 
@@ -313,7 +335,6 @@ p { margin: 0 0 14px; }
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; }
   .hero-logo { display: none; }
-  .hero-reveal { justify-self: start; max-width: 420px; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
   .foot-grid > :first-child { grid-column: 1 / -1; }
 }
