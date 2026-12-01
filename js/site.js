@@ -29,22 +29,22 @@
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', labelSwitch);
   labelSwitch();
 
-  /* Logo reveal (Home hero): play the animation once, muted. The card starts as empty beige, which is the video's first frame,
-     so the still of the finished logo is hidden while it plays. Anything that stops it (reduced motion, data saver, a slow or
-     blocked video) leaves the still logo showing. */
+  /* Logo reveal (Home hero): play the animation once, muted, as the background of the green band. There is no still logo image:
+     if the animation can't or shouldn't play (reduced motion, data saver, a slow or blocked video) the stage is removed and the
+     hero closes up around the headline. */
   const reveal = $('#reveal');
   const video = reveal && $('video', reveal);
+  const dropStage = () => { reveal.hidden = true; reveal.closest('.hero').classList.add('no-stage'); };
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
   if (video && !calm) {
-    const showStill = () => reveal.classList.remove('is-animating');
     reveal.classList.add('is-animating');
-    const giveUp = setTimeout(showStill, 7000);              // never leave an empty card if the video is slow
+    const giveUp = setTimeout(dropStage, 7000);              // never leave an empty space if the video is slow
     video.addEventListener('playing', () => clearTimeout(giveUp), { once: true });
-    video.addEventListener('error', showStill, { once: true });
-    video.addEventListener('canplay', () => { video.play().catch(showStill); }, { once: true });
+    video.addEventListener('error', dropStage, { once: true });
+    video.addEventListener('canplay', () => { video.play().catch(dropStage); }, { once: true });
     video.preload = 'auto';
     video.load();
-  }
+  } else if (reveal) dropStage();
 
   const yr = $('#yr');
   if (yr) yr.textContent = new Date().getFullYear();
