@@ -29,6 +29,23 @@
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', labelSwitch);
   labelSwitch();
 
+  /* Logo reveal (Home hero): play the animation once, muted. The card starts as empty beige, which is the video's first frame,
+     so the still of the finished logo is hidden while it plays. Anything that stops it (reduced motion, data saver, a slow or
+     blocked video) leaves the still logo showing. */
+  const reveal = $('#reveal');
+  const video = reveal && $('video', reveal);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+  if (video && !calm) {
+    const showStill = () => reveal.classList.remove('is-animating');
+    reveal.classList.add('is-animating');
+    const giveUp = setTimeout(showStill, 7000);              // never leave an empty card if the video is slow
+    video.addEventListener('playing', () => clearTimeout(giveUp), { once: true });
+    video.addEventListener('error', showStill, { once: true });
+    video.addEventListener('canplay', () => { video.play().catch(showStill); }, { once: true });
+    video.preload = 'auto';
+    video.load();
+  }
+
   const yr = $('#yr');
   if (yr) yr.textContent = new Date().getFullYear();
 

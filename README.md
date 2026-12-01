@@ -10,7 +10,7 @@ Live preview: https://marcospila.github.io/afx-island-developments/
 
 | File | What it is |
 |---|---|
-| `index.html` | Home: headline, call and estimate buttons, the 8 services |
+| `index.html` | Home: headline, call and estimate buttons, the animated logo reveal, the 8 services |
 | `services.html` | The 8 service categories with examples, each linking to the estimate form |
 | `work.html` | Interior and exterior project photos with an All / Interior / Exterior filter |
 | `about.html` | About Alberto and AFX, plus the 5-step "How it works" |
@@ -55,6 +55,8 @@ Soft, seamless panels in an Apple-like style. No outlines, no hard shadows, no d
 
 **Hover:** cards rise 3px with a soft shadow (and the Home tiles warm slightly), buttons rise 2px, chips and icon buttons rise 1px, and link underlines ease out. Short transitions (about 0.2s), only on devices with a real pointer, and off when the visitor has "reduce motion" turned on (see the `@media (hover: hover)` and `prefers-reduced-motion` blocks at the end of `css/site.css`).
 
+**Logo reveal (Home hero):** a 10-second logo animation (`video/afx-logo-reveal.mp4`, 1920 x 1080, about 4.6 MB, no sound) plays once, muted, when the Home page loads and then stays on the finished logo. It sits in a rounded beige card because the video's own background is beige. The still of the finished logo (`img/logo-reveal-still.jpg`) is the fallback: it is shown, and the video is never downloaded, when the visitor has "reduce motion" on or data saver on, and it takes over if the video is blocked, errors, or is not playing within 7 seconds (for example iPhone low-power mode). The playback logic is the "Logo reveal" block at the top of `js/site.js`; the card styles are `.hero-reveal` in `css/site.css`. The ads landing page (`landing.html`) deliberately keeps a static logo so it loads fast. To swap the animation, replace the two files with the same names and keep the video's first frame an empty background colour and its last frame the finished logo. Note: the animation uses the navy version of the logo, while the rest of the site uses the forest-green version.
+
 **Phone call bar:** on phones (700px and narrower) a frosted-glass bar (translucent plus blur, soft shadow) stays at the bottom with Call and Free estimate (Call only on the estimate page). It is `.mobile-bar` in `css/site.css`.
 
 **Light and dark:** the site follows the visitor's system setting until they use the switch in the header; the choice is saved in `localStorage` as `afx-theme`. The header, hero and footer stay forest green in both themes, so their text is always the light cream colour. Contrast was checked against WCAG AA in both themes.
@@ -96,7 +98,8 @@ While the client reviews the site, it is marked as a preview:
 | `css/site.css` | All styles |
 | `js/site.js`, `js/quote.js` | Theme switch, social links, mobile menu, copy buttons and work filter / estimate form |
 | `fonts/` | Self-hosted Archivo, Cinzel and Source Sans 3 (latin subsets, SIL OFL licence) |
-| `img/` | Logo files, project photos, favicons, and the 1200×630 share image `og-image.png` |
+| `img/` | Logo files, project photos, favicons, the logo-reveal still, and the 1200×630 share image `og-image.png` |
+| `video/` | The logo reveal animation |
 
 ## Rules
 

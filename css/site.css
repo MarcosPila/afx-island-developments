@@ -109,12 +109,20 @@ p { margin: 0 0 14px; }
   color-mix(in srgb, var(--forest) 3%, var(--paper)) calc(100% - var(--fade) * 0.1),
   var(--paper) 100%); color: var(--cream); }
 .hero { padding: clamp(28px, 4.5vw, 56px) 0 calc(var(--fade) + 6px); margin-bottom: -80px; }  /* the next section slides up into the fade */
-.hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 48px; align-items: center; }
+.hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 48px; align-items: center; }
 .hero .eyebrow { color: var(--copper-light); }
 .hero h1 { margin: 12px 0 14px; }
 .hero .lede { color: var(--on-dark); margin-bottom: 0; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .hero-logo { width: 100%; max-width: 380px; justify-self: end; }
+
+/* logo reveal: the animated logo plays once in the Home hero (see js/site.js).
+   A still of the finished logo is the fallback (reduced motion, data saver, slow or blocked video). */
+.hero-reveal { position: relative; width: 100%; max-width: 440px; justify-self: end; aspect-ratio: 5 / 3; border-radius: var(--r-card); overflow: hidden; background: #ede3cd; }
+.hero-reveal img, .hero-reveal video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-reveal video { opacity: 0; }
+.hero-reveal.is-animating video { opacity: 1; }
+.hero-reveal.is-animating .reveal-still { opacity: 0; }
 .facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 30px 0 0; padding: 0; color: var(--on-dark); font-size: 15px; }
 .facts b { font: 800 17px var(--display); color: var(--cream); margin-right: 4px; }
 
@@ -305,6 +313,7 @@ p { margin: 0 0 14px; }
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; }
   .hero-logo { display: none; }
+  .hero-reveal { justify-self: start; max-width: 420px; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
   .foot-grid > :first-child { grid-column: 1 / -1; }
 }
