@@ -119,13 +119,15 @@ p { margin: 0 0 14px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .hero-logo { width: 100%; max-width: 380px; justify-self: end; }
 
-/* Home hero: the logo animation plays once behind the headline block, which sits below it (see js/site.js).
-   The hero is the logo's beige so the video blends in; a still of the finished logo is the fallback
-   (reduced motion, data saver, slow or blocked video). */
-.hero.light { --band: #ede2cd; --logo-w: clamp(290px, 42vw, 500px); --sw: calc(var(--logo-w) / .77); --sh: calc(var(--sw) * .5625); --lh: calc(var(--sh) * .75); --zone: calc(var(--lh) + 40px);
-  position: relative; overflow: hidden; color: var(--forest); padding-top: var(--zone); }
-.hero.light + .section { position: relative; z-index: 1; }
+/* Home hero: the logo animation plays once as the background of the green band, with the headline block below it
+   (see js/site.js). The video is beige with a navy logo, so it is turned into light-on-dark with filters and
+   blended with "lighten": the dark parts of the video disappear into the green and only the logo shows.
+   A still of the finished logo is the fallback (reduced motion, data saver, slow or blocked video). */
+.hero.has-stage { --logo-w: clamp(290px, 42vw, 500px); --sw: calc(var(--logo-w) / .77); --sh: calc(var(--sw) * .5625); --lh: calc(var(--sh) * .75); --zone: calc(var(--lh) + 40px);
+  position: relative; overflow: hidden; padding-top: var(--zone); }
+.hero.has-stage + .section { position: relative; z-index: 1; }
 .hero-stage { position: absolute; left: 50%; top: calc(var(--zone) / 2 - var(--sh) / 2); width: var(--sw); height: var(--sh); transform: translateX(-50%); pointer-events: none;
+  filter: grayscale(1) invert(1) sepia(.22) contrast(1.15); mix-blend-mode: lighten;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent); -webkit-mask-composite: source-in;
   mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent); mask-composite: intersect; }
 .hero-stage img, .hero-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -136,15 +138,6 @@ p { margin: 0 0 14px; }
 .hero-copy h1 { max-width: none; text-wrap: balance; }
 .hero-copy .lede { max-width: 58ch; }
 .hero-copy .actions, .hero-copy .facts { justify-content: center; }
-.hero.light .eyebrow { color: var(--accent-text-fixed); }
-.hero.light .lede { color: #3b4937; }
-.hero.light .facts { color: #3b4937; }
-.hero.light .facts b { color: var(--forest); }
-.hero.light :focus-visible { outline-color: var(--forest); }
-.hero.light .btn { background: var(--forest); color: var(--cream); }
-.hero.light .btn:hover { background: #2c4a27; color: var(--cream); }
-.hero.light .btn.ghost { background: rgb(28 48 25 / .09); color: var(--forest); }
-.hero.light .btn.ghost:hover { background: rgb(28 48 25 / .17); color: var(--forest); }
 .facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 30px 0 0; padding: 0; color: var(--on-dark); font-size: 15px; }
 .facts b { font: 800 17px var(--display); color: var(--cream); margin-right: 4px; }
 
