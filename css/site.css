@@ -198,6 +198,13 @@ p { margin: 0 0 14px; }
 .proj h3 { margin: 0; }
 .proj p { margin: 0; font-size: 15.5px; line-height: 1.4; color: var(--ink-2); }
 .proj .go { margin-top: auto; font: 700 13px/1.3 var(--display); letter-spacing: .1em; text-transform: uppercase; }
+/* three project cards across (Home); smaller photos so the 163px originals stay sharp */
+@media (min-width: 1001px) {
+  .projects.three { grid-template-columns: repeat(3, 1fr); }
+  .projects.three .proj { grid-template-columns: 120px 1fr; }
+  .projects.three .proj img { min-height: 120px; }
+  .projects.three .proj div { padding: 16px 18px 16px 18px; }
+}
 
 /* about */
 .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(24px, 5vw, 56px); align-items: start; }
