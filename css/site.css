@@ -1,15 +1,15 @@
 /* AFX Island Developments: soft, seamless panels (Apple-style): no outlines, no hard shadows, large radii.
-   Greens are sampled from the logo (forest #1c3019, olive #5b623d). The accent is amber gold; the logo's own copper is #a7612b.
+   Greens are sampled from the logo (forest #1c3019, olive #5b623d). The accent is the logo's sage green (the earlier amber gold was removed).
    Light is the default; dark follows the visitor's system setting unless they use the switch. */
 /* Surfaces: the page, and a soft tint of the page for panels (about 4% darker in light mode, a touch lighter in dark mode). */
 :root {
-  --forest: #1c3019; --olive: #5b623d; --copper: #d9a62e; --copper-dark: #bf8f1f; --copper-light: #e8bd57; --on-accent: #1c3019;   /* 'copper' is the accent token name: amber gold */
+  --forest: #1c3019; --olive: #5b623d; --copper: #869a72; --copper-dark: #6f8660; --copper-light: #b7c6a3; --on-accent: #1c3019;   /* 'copper' is the old accent token name; it now holds the logo's sage green */
   --cream: #f4f0e6;            /* the light colour used on the dark bands (header, hero, footer) */
   --on-dark: #d5d6c6;
   /* the header, hero / page heads and footer use the logo's own beige, so the logo shows in its original colours */
-  --band-bg: #ece3cc; --band-fg: #1c3019; --band-soft: #3b4937; --band-accent: #6e5208;
+  --band-bg: #ece3cc; --band-fg: #1c3019; --band-soft: #3b4937; --band-accent: #4d6140;
   --band-tint: color-mix(in srgb, var(--band-fg), transparent 91%); --band-tint-2: color-mix(in srgb, var(--band-fg), transparent 83%);
-  --accent-text-fixed: #6e5208;
+  --accent-text-fixed: #4d6140;
   /* theme tokens (light) */
   --paper: #f4f0e6;
   --card: color-mix(in srgb, var(--paper), #000 4%);        /* panels */
@@ -17,7 +17,7 @@
   --alt: color-mix(in srgb, var(--paper), #000 8%);
   --divider: color-mix(in srgb, var(--ink), transparent 88%);
   --ink: #1c3019; --ink-2: #3b4937; --ink-3: #4f5c4b;
-  --accent-text: #6e5208; --olive-line: #5b623d; --sel-bg: #1c3019; --sel-fg: #f4f0e6; --err: #a8261e;
+  --accent-text: #4d6140; --olive-line: #5b623d; --sel-bg: #1c3019; --sel-fg: #f4f0e6; --err: #a8261e;
   --r-card: 24px; --r-tile: 22px; --r-field: 14px;
   color-scheme: light;
   --lift-shadow: rgb(28 48 25 / .24);
@@ -29,12 +29,12 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --paper: #0b140a; --card: color-mix(in srgb, var(--paper), #fff 7%); --field: color-mix(in srgb, var(--paper), #fff 11%); --alt: color-mix(in srgb, var(--paper), #fff 9%);
   --ink: #eef0e4; --ink-2: #c9d0bf; --ink-3: #9aa795;
-  --accent-text: #e8bd57; --olive-line: #7f8b55; --sel-bg: #eef0e4; --sel-fg: #1c3019; --err: #ff9b8f;
+  --accent-text: #b7c6a3; --olive-line: #7f8b55; --sel-bg: #eef0e4; --sel-fg: #1c3019; --err: #ff9b8f;
   --lift-shadow: rgb(0 0 0 / .5); color-scheme: dark; } }
 :root[data-theme="dark"] {
   --paper: #0b140a; --card: color-mix(in srgb, var(--paper), #fff 7%); --field: color-mix(in srgb, var(--paper), #fff 11%); --alt: color-mix(in srgb, var(--paper), #fff 9%);
   --ink: #eef0e4; --ink-2: #c9d0bf; --ink-3: #9aa795;
-  --accent-text: #e8bd57; --olive-line: #7f8b55; --sel-bg: #eef0e4; --sel-fg: #1c3019; --err: #ff9b8f;
+  --accent-text: #b7c6a3; --olive-line: #7f8b55; --sel-bg: #eef0e4; --sel-fg: #1c3019; --err: #ff9b8f;
   --lift-shadow: rgb(0 0 0 / .5); color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -269,7 +269,7 @@ p { margin: 0 0 14px; }
 .permit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .permit-grid .panel { margin-bottom: 0; }
 .pill { display: inline-block; padding: 6px 14px 5px; border-radius: 999px; background: var(--field); color: var(--ink); font: 700 12px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; }
-.pill-gold { background: var(--copper); color: var(--on-accent); }
+.pill-sage { background: var(--copper); color: var(--on-accent); }
 .plist { list-style: none; margin: 14px 0 0; padding: 0; font-size: 16px; line-height: 1.4; }
 .plist li { position: relative; padding: 6px 0 6px 20px; }
 .plist li::before { content: ''; position: absolute; left: 2px; top: 1em; width: 6px; height: 6px; border-radius: 50%; background: var(--olive-line); }

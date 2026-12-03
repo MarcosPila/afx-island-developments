@@ -42,7 +42,7 @@ class Page(HTMLParser):
         elif tag == 'code': self.cur is not None and self.cur.append('<font face="Courier">')
         elif tag == 'a':
             self.href = a.get('href', '')
-            if self.cur is not None: self.cur.append(f'<a href="{escape(self.href)}" color="#6e5208"><u>')
+            if self.cur is not None: self.cur.append(f'<a href="{escape(self.href)}" color="#4d6140"><u>')
     def handle_endtag(self, tag):
         if not self.main: return
         if tag == 'main': self.main = False
@@ -66,7 +66,7 @@ for n, f in (('Arial', 'arial.ttf'), ('Arial-Bold', 'arialbd.ttf'), ('Arial-Ital
 pdfmetrics.registerFontFamily('Arial', normal='Arial', bold='Arial-Bold', italic='Arial-Italic', boldItalic='Arial-BoldItalic')
 FOREST, SOFT, TEXT = HexColor('#1c3019'), HexColor('#3b4937'), HexColor('#222222')
 st = {
-    'eyebrow': ParagraphStyle('eyebrow', fontName='Arial-Bold', fontSize=9, leading=12, textColor=HexColor('#6e5208'), spaceAfter=4),
+    'eyebrow': ParagraphStyle('eyebrow', fontName='Arial-Bold', fontSize=9, leading=12, textColor=HexColor('#4d6140'), spaceAfter=4),
     'h1': ParagraphStyle('h1', fontName='Arial-Bold', fontSize=24, leading=27, textColor=FOREST, spaceAfter=6),
     'lede': ParagraphStyle('lede', fontName='Arial', fontSize=12, leading=17, textColor=SOFT, spaceAfter=4),
     'upd': ParagraphStyle('upd', fontName='Arial', fontSize=9.5, leading=13, textColor=SOFT, spaceAfter=4),
