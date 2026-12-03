@@ -7,7 +7,7 @@
   --cream: #f4f0e6;            /* the light colour used on the dark bands (header, hero, footer) */
   --on-dark: #d5d6c6;
   /* the header, hero / page heads and footer use the logo's own beige, so the logo shows in its original colours */
-  --band-bg: #ede1cc; --band-fg: #1c3019; --band-soft: #3b4937; --band-accent: #6e5208;
+  --band-bg: #eee2ce; --band-fg: #1c3019; --band-soft: #3b4937; --band-accent: #6e5208;
   --band-tint: color-mix(in srgb, var(--band-fg), transparent 91%); --band-tint-2: color-mix(in srgb, var(--band-fg), transparent 83%);
   --accent-text-fixed: #6e5208;
   /* theme tokens (light) */
@@ -129,10 +129,10 @@ p { margin: 0 0 14px; }
   position: relative; overflow: hidden; padding-top: var(--zone); }
 .hero.has-stage + .section { position: relative; z-index: 1; }
 .hero-stage { position: absolute; left: 50%; top: calc(var(--zone) / 2 - var(--sh) / 2); width: var(--sw); height: var(--sh); transform: translateX(-50%); pointer-events: none;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent); -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent); mask-composite: intersect; }
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent); mask-composite: intersect; }
 .hero-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; }
-.hero-stage.is-animating video { opacity: 1; }
+.hero-stage.is-playing video { opacity: 1; transition: opacity 1s ease; }
 .hero-stage[hidden] { display: none; }
 .hero.has-stage.no-stage { padding-top: clamp(28px, 4.5vw, 56px); }
 .hero-copy { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }

@@ -39,7 +39,7 @@
   if (video && !calm) {
     reveal.classList.add('is-animating');
     const giveUp = setTimeout(dropStage, 7000);              // never leave an empty space if the video is slow
-    video.addEventListener('playing', () => clearTimeout(giveUp), { once: true });
+    video.addEventListener('playing', () => { clearTimeout(giveUp); reveal.classList.add('is-playing'); }, { once: true });
     video.addEventListener('error', dropStage, { once: true });
     video.addEventListener('canplay', () => { video.play().catch(dropStage); }, { once: true });
     video.preload = 'auto';
