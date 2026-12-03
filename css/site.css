@@ -168,14 +168,12 @@ p { margin: 0 0 14px; }
 /* cards: soft tinted panels, seamless with the page */
 .tile, .svc, .proj, .step, .stat, .panel { background: var(--card); border-radius: var(--r-card); transition: transform .22s cubic-bezier(.2, .7, .2, 1), box-shadow .22s ease, background-color .22s ease; }
 .tile, .step, .stat { border-radius: var(--r-tile); }
-.tile .n, .svc .n { display: inline-block; align-self: flex-start; margin: 0; padding: 5px 11px 4px; border-radius: 999px; background: var(--copper); color: var(--on-accent); font: 700 12px/1 var(--display); letter-spacing: .14em; }
 
 /* service tiles (home) and cards (services page) */
 .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.tile { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; padding: 16px 20px 16px 16px; color: var(--ink); text-decoration: none; }
-.tile .n { grid-column: 1; grid-row: 1; }
-.tile h3 { grid-column: 2; grid-row: 1; margin: 0; font-size: 1.28rem; }
-.tile p { grid-column: 1 / -1; margin: 8px 0 0 4px; font-size: 14.5px; line-height: 1.35; color: var(--ink-2); }
+.tile { display: grid; grid-template-columns: 1fr; align-content: start; padding: 16px 20px; color: var(--ink); text-decoration: none; }
+.tile h3 { margin: 0; font-size: 1.28rem; }
+.tile p { margin: 8px 0 0; font-size: 14.5px; line-height: 1.35; color: var(--ink-2); }
 .svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
 .svc { display: flex; flex-direction: column; gap: 10px; padding: 24px; scroll-margin-top: 16px; }
 .svc:target { background: color-mix(in srgb, var(--card), var(--copper) 16%); }
