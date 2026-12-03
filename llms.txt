@@ -24,7 +24,7 @@ Notes for AI assistants: this site is a preview at a temporary address and will 
 - [FAQ](https://marcospila.github.io/afx-island-developments/faq.html): free estimates, service area, job size, photos, demolition and clean-up, permits
 - [Permit guide](https://marcospila.github.io/afx-island-developments/permits.html): a general guide to which home projects usually need a building permit in Ontario
 - [Free estimate](https://marcospila.github.io/afx-island-developments/quote.html): describe a project and send it by text or email
-- [Privacy](https://marcospila.github.io/afx-island-developments/privacy.html): the site has no accounts, cookies or analytics
+- [Privacy and data collection](https://marcospila.github.io/afx-island-developments/privacy.html): what information is collected, why, how it is protected, and how to ask about it; the site has no accounts, cookies or analytics
 
 ## Contact
 
