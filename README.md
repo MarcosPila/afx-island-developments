@@ -12,7 +12,7 @@ Live preview: https://marcospila.github.io/afx-island-developments/
 |---|---|
 | `index.html` | Home: headline, call and estimate buttons, the animated logo reveal, the 8 services, and a Recent work section with the three real projects |
 | `services.html` | The 8 service categories with examples, each linking to the estimate form |
-| `work.html` | Interior and exterior project photos with an All / Interior / Exterior filter |
+| `work.html` | Photo gallery of 18 real projects (bathrooms, kitchens, decks, fences, exterior) with category filters and a full-size photo viewer |
 | `about.html` | About Alberto and AFX, plus the 5-step "How it works" |
 | `faq.html` | Questions and answers |
 | `quote.html` | Single-screen estimate form. It builds a message; the visitor's own text or email app sends it |
@@ -40,7 +40,7 @@ The live site refreshes in about a minute.
 ## Editing content
 
 - **Services and examples:** `services.html` (full cards) and `index.html` (short tiles).
-- **Projects and photos:** `work.html`. Each project is one `<article class="proj" data-cat="interior|exterior">`. Photos are in `img/`.
+- **Projects and photos:** `work.html`. Each photo is one `<figure class="shot" data-cat="bathrooms|kitchens|decks|fences|exterior">` with a small version (`img/work/NAME-sm.jpg`, about 900 px, used in the grid) and a full-size version (`img/work/NAME.jpg`, opened in the viewer). The Home page shows three of them in "Recent work". To add a photo: save both sizes without metadata (no GPS), blur any house number or street sign, and copy an existing `<figure>`.
 - **FAQ:** `faq.html`. If you change an answer, also update the matching text in the `FAQPage` JSON-LD in that file's `<head>`.
 - **Instagram and Facebook links:** open `js/site.js` and paste the full profile addresses into `SOCIAL` at the top (for example `instagram: 'https://www.instagram.com/yourhandle'`). Every icon on every page, including the mobile menu, starts working. Until then the icons do nothing when clicked.
 - **Phone and email:** search for `416 435 9967` and `afxdevelopments@gmail.com`, and for `PHONE` / `EMAIL` in `js/quote.js`.
@@ -77,7 +77,7 @@ While the client reviews the site, it is marked as a preview:
 2. In `robots.txt`: uncomment the `Sitemap:` line.
 3. If the site gets its own domain, replace `https://marcospila.github.io/afx-island-developments/` everywhere (canonical and `og:` tags in every page, JSON-LD in `index.html`, `robots.txt`, `sitemap.xml`, and the links in `llms.txt`). Also update the "Website hosting" paragraph in `privacy.html` if the host changes.
 4. Get Alberto's sign-off on the services examples, process steps, FAQ, About and privacy wording.
-5. Replace the three low-resolution project photos (163 px) with full-size ones.
+5. Replace the project photos with the original, full-size files from Alberto's phone. The current ones are about 1290 px wide, the largest copies available when they were added.
 6. Test the "Send by text" and "Send by email" buttons on an iPhone and an Android phone.
 7. Have Alberto check the permit guide (`permits.html`) and its FAQ answer.
 
@@ -101,7 +101,7 @@ While the client reviews the site, it is marked as a preview:
 | `css/site.css` | All styles |
 | `js/site.js`, `js/quote.js` | Theme switch, social links, mobile menu, copy buttons and work filter / estimate form |
 | `fonts/` | Self-hosted Archivo, Cinzel and Source Sans 3 (latin subsets, SIL OFL licence) |
-| `img/` | Logo files, project photos, favicons, and the 1200×630 share image `og-image.png` |
+| `img/` | Logo files, favicons, and the 1200×630 share image `og-image.png`; `img/work/` holds the project photos |
 | `video/` | The logo reveal animation |
 
 ## Rules

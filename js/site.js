@@ -72,12 +72,31 @@
     try { navigator.clipboard.writeText(el.textContent.trim()).then(() => done('Copied'), select); } catch { select(); }
   }));
 
-  // work page: filter the project cards by category
-  const chips = $$('[data-cat]');
+  // work page: filter the photos by category, and open a photo larger in a viewer
+  const chips = $$('.chip[data-cat]');
+  const shots = $$('.shot');
   if (chips.length) {
     chips.forEach((chip) => chip.addEventListener('click', () => {
       chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-      $$('.proj').forEach((p) => { p.hidden = chip.dataset.cat !== 'all' && p.dataset.cat !== chip.dataset.cat; });
+      shots.forEach((s) => { s.hidden = chip.dataset.cat !== 'all' && s.dataset.cat !== chip.dataset.cat; });
     }));
+  }
+  const viewer = $('#viewer');
+  if (viewer && typeof viewer.showModal === 'function') {
+    const img = $('#viewer-img'), cap = $('#viewer-cap');
+    let list = [], at = 0;
+    const show = (i) => {
+      at = (i + list.length) % list.length;
+      const b = list[at]; img.src = b.dataset.full; img.alt = b.dataset.title + ': ' + b.dataset.desc; cap.textContent = b.dataset.title + '. ' + b.dataset.desc;
+    };
+    $$('.shot-btn').forEach((btn) => btn.addEventListener('click', () => {
+      list = $$('.shot-btn').filter((x) => !x.closest('.shot').hidden); show(list.indexOf(btn)); viewer.showModal();
+    }));
+    $('.viewer-x', viewer).addEventListener('click', () => viewer.close());
+    $('.viewer-nav.prev', viewer).addEventListener('click', () => show(at - 1));
+    $('.viewer-nav.next', viewer).addEventListener('click', () => show(at + 1));
+    viewer.addEventListener('click', (e) => { if (e.target === viewer || e.target.classList.contains('viewer-in')) viewer.close(); });
+    viewer.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(at - 1); else if (e.key === 'ArrowRight') show(at + 1); });
+    viewer.addEventListener('close', () => { img.removeAttribute('src'); });
   }
 })();
