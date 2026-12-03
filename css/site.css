@@ -7,7 +7,7 @@
   --cream: #f4f0e6;            /* the light colour used on the dark bands (header, hero, footer) */
   --on-dark: #d5d6c6;
   /* the header, hero / page heads and footer use the logo's own beige, so the logo shows in its original colours */
-  --band-bg: #eee2ce; --band-fg: #1c3019; --band-soft: #3b4937; --band-accent: #6e5208;
+  --band-bg: #ece3cc; --band-fg: #1c3019; --band-soft: #3b4937; --band-accent: #6e5208;
   --band-tint: color-mix(in srgb, var(--band-fg), transparent 91%); --band-tint-2: color-mix(in srgb, var(--band-fg), transparent 83%);
   --accent-text-fixed: #6e5208;
   /* theme tokens (light) */
