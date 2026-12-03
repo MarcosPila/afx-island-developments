@@ -19,6 +19,8 @@ Live preview: https://marcospila.github.io/afx-island-developments/
 | `permits.html` | Permit guide: what usually needs a building permit in Ontario, what usually doesn't, and what depends (general information; linked from the footer and the FAQ) |
 | `privacy.html` | "Privacy and data collection": the customer-facing privacy policy (what is collected, why, consent, sharing, retention, safeguards, access requests, complaints) |
 | `docs/AFX-Privacy-and-Data-Collection.pdf` | Downloadable copy of the privacy page, linked from it. Rebuild it after any change to `privacy.html`: `python tools/make-privacy-pdf.py` (needs `pip install reportlab`; uses Arial from the Windows fonts folder) |
+| `js/config.js` | Website settings. `api` is the address of the Google booking and email script; empty means the form only opens the visitor's own text or email app |
+| `integrations/google-apps-script/` | `Code.gs` and a setup guide: the estimate form's "Send request" button emails Alberto and lets visitors book a free visit from his Google Calendar |
 | `docs/AFX-Staff-Privacy-Policy.pdf` | Downloadable staff privacy policy and acknowledgement form, linked from the Privacy page |
 | `landing.html` | Landing page for paid ads (not linked from the site, never indexed): headline, call button, trades and the estimate form |
 | `llms.txt` | A plain-text summary of the business for AI assistants (real facts only) |
@@ -80,6 +82,10 @@ While the client reviews the site, it is marked as a preview:
 5. Replace the project photos with the original, full-size files from Alberto's phone. The current ones are about 1290 px wide, the largest copies available when they were added.
 6. Test the "Send by text" and "Send by email" buttons on an iPhone and an Android phone.
 7. Have Alberto check the permit guide (`permits.html`) and its FAQ answer.
+
+## Booking and email (needs a 10-minute setup before launch)
+
+The estimate form can send requests to afxdevelopments@gmail.com and book free visits into Alberto's Google Calendar. It is built and tested, but off until `api` in `js/config.js` is set. Follow `integrations/google-apps-script/README.md` signed in as the AFX Google account. Confirm the visit hours with Alberto first (the ones in `Code.gs` are placeholders). The Privacy page already describes this feature, so either switch it on or remove those sentences.
 
 ## Content still needed (nothing here may be invented)
 

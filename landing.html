@@ -74,7 +74,10 @@
         <div class="field"><label class="lbl" for="budget">Budget range <span class="opt">Optional</span></label><select id="budget"><option value="">Prefer not to say</option><option>Under $2,000</option><option>$2,000 – $5,000</option><option>$5,000 – $10,000</option><option>$10,000 – $25,000</option><option>$25,000 – $50,000</option><option>Over $50,000</option><option>Not sure yet</option></select></div>
       </div>
       <div class="field"><label class="lbl" for="heard">How did you hear about us? <span class="opt">Optional</span></label><select id="heard"><option value="">Choose one</option><option>Google search</option><option>Facebook</option><option>Instagram</option><option>Facebook Marketplace</option><option>A friend or neighbour</option><option>A sign or card</option><option>Somewhere else</option></select></div>
-      <div class="send"><button class="btn" type="button" data-send="sms">Send by text</button><button class="btn ghost" type="button" data-send="mail">Send by email</button></div>
+      <div class="field" id="visit" hidden><label class="lbl" for="slot">Book a free visit <span class="opt">Optional</span></label><select id="slot"><option value="">Choose a day and time</option></select><span class="hint" id="slot-note">Pick a time and we&rsquo;ll add it to our calendar and email you an invite.</span></div>
+      <input class="hp" type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="send"><button class="btn" type="button" data-send="api" hidden>Send request</button><button class="btn" type="button" data-send="sms">Send by text</button><button class="btn ghost" type="button" data-send="mail">Send by email</button></div>
+      <p class="done" id="done" role="status" tabindex="-1" hidden></p>
       <p class="note">Texting works from a phone. On a computer, use email or call 416 435 9967. Have photos of the space? Attach them in the text or email before you send it.</p>
     </form>
 
@@ -86,6 +89,7 @@
 <footer class="site-footer dark"><div class="wrap foot-base" style="padding-top:20px"><span>© <span id="yr">2026</span> AFX Island Developments · 416 435 9967</span><a href="privacy.html">Privacy and data collection</a></div></footer>
 <div class="mobile-bar" role="region" aria-label="Contact"><a class="btn" href="tel:+14164359967">Call 416 435 9967</a><a class="btn ghost" href="#estimate">Free estimate</a></div>
 <script src="js/site.js"></script>
+<script src="js/config.js"></script>
 <script src="js/quote.js"></script>
 </body>
 </html>

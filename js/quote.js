@@ -1,5 +1,7 @@
-/* Estimate form. Nothing is sent to a server: the buttons open the visitor's own
-   text-message or email app with the message already written. */
+/* Estimate form. By default nothing is sent to a server: the buttons open the visitor's own
+   text-message or email app with the message already written.
+   If js/config.js has an api address, a "Send request" button also sends the request to AFX's Google account
+   (email) and lets the visitor pick a free visit time (calendar). */
 (() => {
   'use strict';
   const PHONE = '+14164359967', EMAIL = 'afxdevelopments@gmail.com';
@@ -48,13 +50,59 @@
     render();
   });
   form.addEventListener('submit', (e) => e.preventDefault());
-  $$('[data-send]').forEach((btn) => btn.addEventListener('click', () => {
+  $$('[data-send="sms"], [data-send="mail"]').forEach((btn) => btn.addEventListener('click', () => {
     if (!validate()) return;
     const m = message();
     window.location.href = btn.dataset.send === 'sms'
       ? `sms:${PHONE}?&body=${encodeURIComponent(m.text)}`
       : `mailto:${EMAIL}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.text)}`;
   }));
+
+  // ---- optional: send the request and book a visit through AFX's Google account
+  const API = (window.AFX && window.AFX.api) || '';
+  const done = $('#done');
+  const say = (text, bad) => { done.textContent = text; done.classList.toggle('bad', !!bad); done.hidden = false; done.focus(); };
+  async function loadSlots() {
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 9000);
+    try {
+      const r = await fetch(API + (API.includes('?') ? '&' : '?') + 'action=slots', { signal: ctl.signal });
+      const d = await r.json(); const sel = $('#slot');
+      sel.length = 1; if (!d.ok || !d.slots || !d.slots.length) { $('#visit').hidden = true; return; }
+      d.slots.forEach((s) => { const o = document.createElement('option'); o.value = s.start; o.textContent = s.label; sel.appendChild(o); });
+      $('#visit').hidden = false;
+    } catch (e) { $('#visit').hidden = true; } finally { clearTimeout(t); }
+  }
+  async function sendApi(btn) {
+    if (!validate()) return;
+    if (!val('phone') && !val('email')) { fail('email', 'Please add a phone number or an email so we can reply.'); $('#phone').focus(); return; }
+    const slot = $('#slot').value;
+    btn.disabled = true; btn.textContent = 'Sending…'; done.hidden = true;
+    const trades = $$('input[name="trade"]:checked', form).map((c) => c.dataset.label);
+    try {
+      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({
+        action: slot ? 'book' : 'message', slot, name: val('name'), phone: val('phone'), email: val('email'), area: val('area'), trades,
+        when: val('when'), budget: val('budget'), heard: val('heard'), desc: val('desc'), website: val('website') }) });
+      const d = await r.json();
+      if (d.ok) {
+        const who = val('name').split(' ')[0];
+        say(d.booked ? `Thanks, ${who}. You’re booked for ${d.when}. ${val('email') ? 'A calendar invite is on its way to your email.' : 'We’ll confirm by phone.'}` : `Thanks, ${who}. Your request is with us and we’ll reply soon.`);
+        btn.textContent = 'Sent';
+        return;
+      }
+      if (d.error === 'taken') { say('That time was just taken. Please pick another one.', true); loadSlots(); }
+      else if (d.error === 'rate') say('We already have a few requests from you. We’ll be in touch soon, or call 416 435 9967.', true);
+      else say('Sorry, that didn’t go through. Please use the text or email buttons, or call 416 435 9967.', true);
+    } catch (e) { say('Sorry, that didn’t go through. Please use the text or email buttons, or call 416 435 9967.', true); }
+    btn.disabled = false; btn.textContent = 'Send request';
+  }
+  if (API) {
+    $('[data-send="api"]').hidden = false;
+    $('[data-send="sms"]').classList.add('ghost');
+    const lede = $('.page-head .lede'); if (lede) lede.textContent = 'Fill this in and send it to us here, or text or email it from your own phone. You can also pick a time for a free visit.';
+    const note = $('.note'); if (note) note.textContent = 'Prefer to text or email instead? Use the buttons above. Have photos of the space? Attach them in the text or email.';
+    $('[data-send="api"]').addEventListener('click', (e) => sendApi(e.currentTarget));
+    loadSlots();
+  }
 
   // links from the services and work pages arrive as quote.html?trade=interior,flooring
   const want = (new URLSearchParams(location.search).get('trade') || '').split(',');

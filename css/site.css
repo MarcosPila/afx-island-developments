@@ -269,6 +269,10 @@ p { margin: 0 0 14px; }
 .field input:focus-visible, .field textarea:focus-visible, .field select:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
 .field [aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--err); }   /* error state keeps a visible ring for accessibility */
 .err { display: block; margin-top: 6px; color: var(--err); font-size: 14px; font-weight: 600; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.hint { display: block; margin-top: 6px; font-size: 14px; color: var(--ink-3); }
+.done { margin: 16px 0 0; padding: 16px 20px; border-radius: var(--r-field); background: var(--card); color: var(--ink); font-weight: 600; line-height: 1.4; }
+.done.bad { box-shadow: inset 0 0 0 2px var(--err); }
 .send { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
 .note { margin: 12px 0 0; font-size: 15px; color: var(--ink-3); }
 .panel { padding: 24px 28px; margin-bottom: 16px; }
