@@ -10,9 +10,9 @@ Live preview: https://marcospila.github.io/afx-island-developments/
 
 | File | What it is |
 |---|---|
-| `index.html` | Home: headline, call and estimate buttons, the animated logo reveal, the 8 services, and a Recent work section with the three real projects |
+| `index.html` | Home: headline, call and estimate buttons, the animated logo reveal, the 8 services, and a Recent work section with a 4 x 4 grid of real project photos |
 | `services.html` | The 8 service categories with examples, each linking to the estimate form |
-| `work.html` | Photo gallery of 18 real projects (bathrooms, kitchens, decks, fences, exterior) with category filters and a full-size photo viewer |
+| `work.html` | Photo gallery of 18 real projects (bathrooms, kitchens, decks, fences, exterior), four across, with category filters and a full-size photo viewer |
 | `about.html` | About Alberto and AFX, plus the 5-step "How it works" |
 | `faq.html` | Questions and answers |
 | `quote.html` | Single-screen estimate form. It builds a message; the visitor's own text or email app sends it |
@@ -40,7 +40,7 @@ The live site refreshes in about a minute.
 ## Editing content
 
 - **Services and examples:** `services.html` (full cards) and `index.html` (short tiles).
-- **Projects and photos:** `work.html`. Each photo is one `<figure class="shot" data-cat="bathrooms|kitchens|decks|fences|exterior">` with a small version (`img/work/NAME-sm.jpg`, about 900 px, used in the grid) and a full-size version (`img/work/NAME.jpg`, opened in the viewer). The Home page shows three of them in "Recent work". To add a photo: save both sizes without metadata (no GPS), blur any house number or street sign, and copy an existing `<figure>`.
+- **Projects and photos:** `work.html`. Each photo is one `<figure class="shot" data-cat="bathrooms|kitchens|decks|fences|exterior">` with a square 600 px thumbnail (`img/work/NAME-sq.jpg`, used in the grid) and a full-size version (`img/work/NAME.jpg`, opened in the viewer). The Home page shows 16 of them in a 4 x 4 grid under "Recent work" (2 across and 8 tiles on phones); each tile links to `work.html#NAME`, which opens that photo in the viewer. To add a photo: save both versions without metadata (no GPS), blur any house number or street sign, and copy an existing `<figure>` (and, for Home, an `<a class="ph">`).
 - **FAQ:** `faq.html`. If you change an answer, also update the matching text in the `FAQPage` JSON-LD in that file's `<head>`.
 - **Instagram and Facebook links:** open `js/site.js` and paste the full profile addresses into `SOCIAL` at the top (for example `instagram: 'https://www.instagram.com/yourhandle'`). Every icon on every page, including the mobile menu, starts working. Until then the icons do nothing when clicked.
 - **Phone and email:** search for `416 435 9967` and `afxdevelopments@gmail.com`, and for `PHONE` / `EMAIL` in `js/quote.js`.

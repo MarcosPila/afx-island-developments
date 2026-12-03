@@ -83,11 +83,11 @@
   }
   const viewer = $('#viewer');
   if (viewer && typeof viewer.showModal === 'function') {
-    const img = $('#viewer-img'), cap = $('#viewer-cap');
+    const img = $('#viewer-img'), cap = $('#viewer-cap'), go = $('#viewer-go');
     let list = [], at = 0;
     const show = (i) => {
       at = (i + list.length) % list.length;
-      const b = list[at]; img.src = b.dataset.full; img.alt = b.dataset.title + ': ' + b.dataset.desc; cap.textContent = b.dataset.title + '. ' + b.dataset.desc;
+      const b = list[at]; img.src = b.dataset.full; img.alt = b.dataset.title + ': ' + b.dataset.desc; cap.textContent = b.dataset.title + '. ' + b.dataset.desc; go.href = 'quote.html?trade=' + (b.dataset.trade || '');
     };
     $$('.shot-btn').forEach((btn) => btn.addEventListener('click', () => {
       list = $$('.shot-btn').filter((x) => !x.closest('.shot').hidden); show(list.indexOf(btn)); viewer.showModal();
@@ -98,5 +98,8 @@
     viewer.addEventListener('click', (e) => { if (e.target === viewer || e.target.classList.contains('viewer-in')) viewer.close(); });
     viewer.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(at - 1); else if (e.key === 'ArrowRight') show(at + 1); });
     viewer.addEventListener('close', () => { img.removeAttribute('src'); });
+    const want = decodeURIComponent(location.hash.slice(1));
+    const first = want && $$('.shot-btn').find((x) => x.dataset.full.endsWith('/' + want + '.jpg'));
+    if (first) first.click();
   }
 })();
