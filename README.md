@@ -83,7 +83,7 @@ While the client reviews the site, it is marked as a preview:
 
 - **Google reviews:** the Google Business Profile link, star rating and review count, to show as a linked review badge. (The old 4.8 Facebook Marketplace rating was removed because it belongs to a personal account.)
 - **Before and after photos:** real pairs, each with the area, the scope of work and the time it took.
-- **Privacy policy sign-off:** Alberto should read the Privacy page and the internal staff policy (`AFX-Customer-Privacy-Policy_internal.docx` / `.pdf`, kept outside this repository in `E:\Afxfx-business-docs`) and confirm they match how AFX really works: that he is the privacy contact, the six-year record keeping, who else helps on jobs, and that anyone working with AFX signs the acknowledgement. The staff policy is internal: do not add it to this public repository.
+- **Privacy policy sign-off:** Alberto should read the Privacy page and the internal staff policy (`AFX-Customer-Privacy-Policy_internal.docx` / `.pdf`, kept outside this repository in `E:\Afx\afx-business-docs`) and confirm they match how AFX really works: that he is the privacy contact, the six-year record keeping, who else helps on jobs, and that anyone working with AFX signs the acknowledgement. The staff policy is internal: do not add it to this public repository.
 - **Credentials:** licence number (if any), liability insurance details, WSIB status and the wording of a written warranty.
 - **Photo upload on the estimate form:** needs a small form service or backend, because the form currently only opens the visitor's own text or email app. Decide where requests should land (for example a form service or a Cloudflare Worker).
 - **Cost guide:** Alberto's real starting prices per service.
