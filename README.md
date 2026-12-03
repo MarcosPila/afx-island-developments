@@ -18,6 +18,7 @@ Live preview: https://marcospila.github.io/afx-island-developments/
 | `quote.html` | Single-screen estimate form. It builds a message; the visitor's own text or email app sends it |
 | `permits.html` | Permit guide: what usually needs a building permit in Ontario, what usually doesn't, and what depends (general information; linked from the footer and the FAQ) |
 | `privacy.html` | "Privacy and data collection": the customer-facing privacy policy (what is collected, why, consent, sharing, retention, safeguards, access requests, complaints) |
+| `docs/AFX-Privacy-and-Data-Collection.pdf` | Downloadable copy of the privacy page, linked from it. Rebuild it after any change to `privacy.html`: `python tools/make-privacy-pdf.py` (needs `pip install reportlab`; uses Arial from the Windows fonts folder) |
 | `landing.html` | Landing page for paid ads (not linked from the site, never indexed): headline, call button, trades and the estimate form |
 | `llms.txt` | A plain-text summary of the business for AI assistants (real facts only) |
 
